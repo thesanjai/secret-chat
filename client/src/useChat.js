@@ -30,9 +30,19 @@ export function useChat() {
     const append = (message) => setMessages((prev) => [...prev, message])
     const change =
       (action) =>
-      ({ nickname, count }) => {
-        setRoom((prev) => prev && { ...prev, count })
-        append({ system: nickname + ' ' + action })
+      ({ count, ...member }) => {
+        setRoom(
+          (prev) =>
+            prev && {
+              ...prev,
+              count,
+              members:
+                action === 'joined'
+                  ? [...(prev.members || []), member]
+                  : (prev.members || []).filter((p) => p.id !== member.id),
+            },
+        )
+        append({ system: member.nickname + ' ' + action, color: member.color })
       }
     socket.on('identity', setIdentity)
     socket.on('disconnect', reset)
@@ -44,6 +54,17 @@ export function useChat() {
     socket.on('room_created', enter)
     socket.on('joined', enter)
     socket.on('message', append)
+    socket.on('reaction', ({ mid, id, emoji }) =>
+      setMessages((prev) =>
+        prev.map((m) => {
+          if (m.mid !== mid) return m
+          const reactions = { ...m.reactions }
+          if (reactions[id] === emoji) delete reactions[id]
+          else reactions[id] = emoji
+          return { ...m, reactions }
+        }),
+      ),
+    )
     socket.on('user_joined', change('joined'))
     socket.on('user_left', change('left'))
     socket.on('error', (message) => {

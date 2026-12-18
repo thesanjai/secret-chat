@@ -86,3 +86,56 @@ test('duplicate joins, room isolation and disconnect cleanup', async (t) => {
   await request(c, 'leave_room', 'left')
   assert.equal(leaked, false)
 })
+
+test('participant names, colors, replies and mentions are scoped to the room', async (t) => {
+  const { connect } = await setup(t)
+  const a = await connect(),
+    b = await connect()
+  assert.match(await request(a, 'create_room', 'error', 'all'), /reserved/)
+  assert.match(await request(a, 'create_room', 'error', '@fake'), /letters/)
+  const first = await request(a, 'create_room', 'room_created', 'Blue Sky')
+  const second = await request(b, 'join_room', 'joined', first.code, 'Blue Sky')
+  assert.equal(second.nickname, 'Blue Sky 2')
+  assert.notEqual(second.members[0].color, second.members[1].color)
+  const incoming = once(b, 'message', { signal: AbortSignal.timeout(3000) })
+  const msg = await request(a, 'send_message', 'message', '@Blue Sky 2 @all @allison a@all')
+  assert.deepEqual(
+    msg.mentions.map((m) => m.id),
+    [b.id, 'all'],
+  )
+  assert.equal((await incoming)[0].mid, msg.mid)
+  const answer = await request(b, 'send_message', 'message', 'ok', msg.mid)
+  assert.equal(answer.replyTo, msg.mid)
+  assert.equal(answer.text, 'ok')
+  assert.equal(answer.nickname, second.nickname)
+  assert.match(await request(b, 'react', 'error', answer.mid, '<img>'), /reaction/)
+  const changed = once(a, 'reaction', { signal: AbortSignal.timeout(3000) })
+  b.emit('react', msg.mid, '🔥')
+  assert.deepEqual((await changed)[0], { mid: msg.mid, emoji: '🔥', id: b.id })
+})
+
+test('invalid attachments are refused, valid files stay within their room', async (t) => {
+  const { connect } = await setup(t)
+  const a = await connect(),
+    b = await connect(),
+    c = await connect()
+  const data = Buffer.from('preview')
+  assert.match(await request(a, 'send_file', 'error', 'file.txt', data, '', null), /Join/)
+  const { code } = await request(a, 'create_room', 'room_created')
+  await request(b, 'join_room', 'joined', code)
+  await request(c, 'create_room', 'room_created')
+  let leaked = false
+  c.on('message', () => {
+    leaked = true
+  })
+  assert.match(await request(a, 'send_file', 'error', 'file.png', data, '', null), /valid/)
+  assert.match(await request(a, 'send_file', 'error', 'file.html', data, '', null), /valid/)
+  const received = once(b, 'message', { signal: AbortSignal.timeout(3000) })
+  a.emit('send_file', 'file.txt', data, 'caption', null)
+  const [msg] = await received
+  assert.equal(msg.text, 'caption')
+  assert.deepEqual(msg.file, { name: 'file.txt', type: 'text/plain', bytes: data })
+  assert.match(await request(a, 'send_file', 'error', 'file.txt', data, '', null), /30 seconds/)
+  await request(c, 'leave_room', 'left')
+  assert.equal(leaked, false)
+})

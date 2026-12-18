@@ -6,6 +6,7 @@ function inviteCode() {
 }
 
 export default function Home({ identity, error, pending, emit, setError, unconfigured }) {
+  const [name, setName] = useState('')
   const [code, setCode] = useState(inviteCode)
   useEffect(() => {
     const update = () => {
@@ -24,7 +25,7 @@ export default function Home({ identity, error, pending, emit, setError, unconfi
   function join(e) {
     e.preventDefault()
     if (!/^\d{6}$/.test(code)) return setError('Enter a 6-digit room code.')
-    emit('join_room', code)
+    emit('join_room', code, ...(name.trim() ? [name.trim()] : []))
   }
   return (
     <>
@@ -46,7 +47,7 @@ export default function Home({ identity, error, pending, emit, setError, unconfi
           <div className="profile">
             <img src={import.meta.env.BASE_URL + 'avatar.svg'} alt="" />
             <div>
-              <small>Your nickname</small>
+              <small>Anonymous nickname</small>
               <strong>
                 {identity?.nickname || (unconfigured ? 'Unavailable' : 'Connecting…')}
               </strong>
@@ -57,16 +58,28 @@ export default function Home({ identity, error, pending, emit, setError, unconfi
               aria-label="Shuffle nickname"
               title="Shuffle nickname"
               disabled={disabled}
-              onClick={() => emit('shuffle')}
+              onClick={() => {
+                setName('')
+                emit('shuffle')
+              }}
             >
               <Shuffle size={19} />
             </button>
           </div>
+          <input
+            className="displayName"
+            aria-label="Display name"
+            autoComplete="off"
+            placeholder="Your name (optional)"
+            maxLength={24}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
           <button
             className="wide primary"
             type="button"
             disabled={disabled}
-            onClick={() => emit('create_room')}
+            onClick={() => emit('create_room', ...(name.trim() ? [name.trim()] : []))}
           >
             <Plus size={21} />
             Create room

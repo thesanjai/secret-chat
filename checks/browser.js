@@ -34,7 +34,10 @@ try {
   const link = await a.evaluate(() => navigator.clipboard.readText())
   assert.equal(link, new URL('#' + code, url).href)
   await b.goto(link)
-  await b.waitForFunction((expected) => document.querySelector('input')?.value === expected, code)
+  await b.waitForFunction(
+    (expected) => document.querySelector('.digits input')?.value === expected,
+    code,
+  )
   assert.equal(await b.getByLabel('Room code').inputValue(), code)
   await send(a, a, 'before arrival')
   await button(b, 'Join room').click()

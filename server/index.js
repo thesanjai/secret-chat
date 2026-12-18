@@ -10,7 +10,7 @@ const app = express()
 const server = createServer(app)
 const io = new Server(server, {
   cors: { origin: config.origins },
-  maxHttpBufferSize: 16384,
+  maxHttpBufferSize: 5 * 1024 * 1024 + 16384,
   allowRequest(req, done) {
     const origin = req.headers.origin
     done(

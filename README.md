@@ -57,7 +57,7 @@ The browser check defaults to the Vite URL. It opens two tabs, tests code and li
 
 ## Socket events
 
-The browser uses the default namespace over WebSocket. Payloads below are single arguments. A dash means no arguments. Each connection can belong to one room.
+The browser uses the default namespace over WebSocket. The table shows the basic arguments. Extended arguments are listed at the end. A dash means no arguments. Each connection can belong to one room.
 
 | Client event | Payload | Result |
 | --- | --- | --- |
@@ -97,3 +97,19 @@ Set the repository Actions variable `VITE_SOCKET_URL` to the server's public HTT
 ## Render
 
 [Deploy the free web service](https://render.com/deploy?repo=https://github.com/thesanjai/secret-chat) using the included `render.yaml`. The blueprint configures one Node service in Singapore and exposes `/healthz` for readiness checks. Use the assigned HTTPS URL for the Pages variable above. The free instance can sleep when idle, and a restart clears in-memory rooms.
+
+## Replies, mentions and attachments
+
+Enter an optional display name (24 characters maximum) or leave the field blank to use the generated nickname. Duplicate names receive a numeric suffix. Names are unverified. Active participants have distinct name colors.
+
+Drag a message sideways or select its reply arrow. Select a quoted message to jump to the original. Use the smile icon to react, select another emoji to change it, or repeat the same emoji to remove it. Type `@` for the participant list. Use `@all` to highlight a message for everyone.
+
+The paperclip accepts JPG, PNG, WebP, PDF, plain text, CSV and Markdown up to 5 MiB per file, with three upload attempts per 30 seconds per socket. Previews open inside the chat. There are no download or forwarding controls. The browser receives the bytes in memory, so recipients can still capture, save or redistribute them. Only send files you trust and are comfortable sharing.
+
+The socket protocol also supports these arguments and events. Send positional arguments in the listed order.
+
+- `create_room(name?)` and `join_room(code, name?)` return the assigned nickname and current members with socket IDs and color indexes.
+- `send_message(text, replyTo?)` and `send_file(filename, bytes, caption, replyTo)` broadcast a message with a server-generated UUID (`mid`), sender color, mention ranges, and optional reply reference and binary file. For files use an empty caption and null reply ID when omitted.
+- `react(mid, emoji)` broadcasts `reaction` with the message ID, socket ID and emoji. Reactions and reply previews are resolved locally against messages the client has already received. The server keeps no message, file or reaction history.
+
+Run `node checks/features.js` with the dev server running for the two-browser interaction and preview tests. Set `APP_URL` to test a deployment.
