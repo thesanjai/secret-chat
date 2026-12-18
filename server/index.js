@@ -23,5 +23,6 @@ const io = new Server(server, {
 })
 
 register(io, new RoomManager(config.maxRoomSize), config.createLimit)
+app.get('/healthz', (_req, res) => res.sendStatus(200))
 app.use(express.static(fileURLToPath(new URL('../client/dist', import.meta.url))))
 server.listen(config.port, () => console.log('Secret Chat listening on port', config.port))

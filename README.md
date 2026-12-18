@@ -93,3 +93,7 @@ Multiple instances would need the Socket.IO Redis adapter for cross-instance bro
 [Secret Chat frontend](https://thesanjai.github.io/secret-chat/) is published by the Pages workflow on pushes to main. GitHub Pages serves the static client only. For real-time chat, run the Node server on a WebSocket-capable HTTPS host with Node 24, build command `npm ci && npm run build`, and start command `npm start`. Set its `CORS_ORIGINS` to `https://thesanjai.github.io`.
 
 Set the repository Actions variable `VITE_SOCKET_URL` to the server's public HTTPS origin without a path. Run the Pages workflow again after changing it. The variable is public in the built client and must never contain credentials. Without it, the Pages client displays an offline notice. Local development still uses the Vite proxy.
+
+## Render
+
+[Deploy the free web service](https://render.com/deploy?repo=https://github.com/thesanjai/secret-chat) using the included `render.yaml`. The blueprint configures one Node service in Singapore and exposes `/healthz` for readiness checks. Use the assigned HTTPS URL for the Pages variable above. The free instance can sleep when idle, and a restart clears in-memory rooms.

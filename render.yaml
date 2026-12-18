@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: thesanjai-secret-chat
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: CORS_ORIGINS
+        value: https://thesanjai.github.io
+      - key: MAX_ROOM_SIZE
+        value: "50"
+      - key: CREATE_LIMIT_PER_MINUTE
+        value: "10"
