@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 225" fill="none">
+  <defs>
+    <radialGradient id="blue" cx=".33" cy=".15" r=".89">
+      <stop stop-color="#bce5ff"/><stop offset=".32" stop-color="#7fb6ff"/><stop offset=".69" stop-color="#5187ff"/><stop offset=".91" stop-color="#405bec"/><stop offset="1" stop-color="#584df1"/>
+    </radialGradient>
+    <radialGradient id="violet" cx=".37" cy=".17" r=".88">
+      <stop stop-color="#f5edff"/><stop offset=".38" stop-color="#cec0ff"/><stop offset=".7" stop-color="#a28bff"/><stop offset="1" stop-color="#7052eb"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".35" y2="1"><stop stop-color="white" stop-opacity=".94"/><stop offset=".6" stop-color="#afc2ff" stop-opacity=".4"/><stop offset="1" stop-color="#5356da"/></linearGradient>
+    <linearGradient id="trail"><stop stop-color="#5a8cff" stop-opacity=".2"/><stop offset=".5" stop-color="#759dff"/><stop offset="1" stop-color="#b89aff" stop-opacity=".34"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#5f6cff" stop-opacity=".37"/><stop offset="1" stop-color="#4355ff" stop-opacity="0"/></radialGradient>
+    <path id="spark" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/>
+    <path id="ghost" d="M-65 47Q-57 21-57-8C-57-86 56-87 57-8Q58 24 64 44C70 67 57 73 40 61Q30 53 21 61C9 73-2 78-17 64Q-26 55-36 62C-50 72-73 74-65 47Z"/>
+    <g id="eyes" fill="#0c1948">
+      <ellipse cx="-16" rx="6.1" ry="10.2"/><ellipse cx="17" rx="6.1" ry="10.2"/>
+      <path d="M-4 10Q0 16 5 10" stroke="#0c1948" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <g fill="#ffaccf" opacity=".85"><ellipse cx="-29" cy="10" rx="7.5" ry="4"/><ellipse cx="30" cy="10" rx="7.5" ry="4"/></g>
+    </g>
+  </defs>
+  <ellipse cx="169" cy="122" rx="150" ry="101" fill="url(#glow)"/>
+  <ellipse cx="327" cy="103" rx="122" ry="99" fill="url(#glow)"/>
+  <g fill="url(#glow)"><ellipse cx="160" cy="206" rx="80" ry="9"/><ellipse cx="321" cy="193" rx="60" ry="7"/></g>
+  <path d="M116 171C28 175-5 128 48 113C90 101 80 148 52 141C18 132 100 60 218 88S382 194 437 121Q462 81 397 85" stroke="url(#trail)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 7"/>
+  <g transform="translate(163 119) rotate(-11)">
+    <use href="#ghost" fill="url(#blue)" stroke="url(#rim)" stroke-width="1.7"/>
+    <use href="#eyes" transform="translate(10 -11)"/>
+    <path d="M-44-26Q-38-43-23-50" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+  </g>
+  <g transform="translate(323 90) rotate(13) scale(.83)">
+    <use href="#ghost" fill="url(#violet)" stroke="url(#rim)" stroke-width="1.8"/>
+    <use href="#eyes" transform="translate(-10 -4)"/>
+    <path d="M-45-26Q-40-42-24-49" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".52"/>
+  </g>
+  <g fill="#9fbfff">
+    <use href="#spark" transform="translate(72 65) scale(1.2)"/>
+    <use href="#spark" transform="translate(250 146) scale(.85)"/>
+    <use href="#spark" transform="translate(394 43) scale(.67)"/>
+    <use href="#spark" transform="translate(418 163) scale(1.15)" fill="#9f8aff"/>
+    <use href="#spark" transform="translate(100 29) scale(.55)" fill="#7b76ff"/>
+    <circle cx="44" cy="80" r="2"/><circle cx="269" cy="174" r="2"/><circle cx="403" cy="113" r="2.3"/><circle cx="211" cy="37" r="2"/>
+  </g>
+  <g transform="translate(215 19) rotate(-7)">
+    <path d="M0 16Q0 0 16 0H39Q54 0 54 16V19Q54 35 38 35H23L12 42L13 35Q0 34 0 19Z" stroke="#6178ce" fill="#24386e"/>
+    <g fill="#b3ceff"><circle cx="16" cy="17.5" r="3"/><circle cx="27" cy="17.5" r="3"/><circle cx="38" cy="17.5" r="3"/></g>
+  </g>
+</svg>

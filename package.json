@@ -1,0 +1,22 @@
+{
+  "name": "secret-chat",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "start": "npm start -w server",
+    "test": "npm test -w server",
+    "browser": "node checks/browser.js",
+    "format": "prettier --write \"server/**/*.js\" \"client/src/**/*.{jsx,js,css}\" client/vite.config.js client/index.html \"checks/*.js\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright": "^1.56.0",
+    "prettier": "^3.10.3"
+  },
+  "type": "module"
+}
