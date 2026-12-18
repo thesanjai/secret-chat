@@ -1,6 +1,6 @@
 # Secret Chat
 
-[Open Secret Chat](https://thesanjai.github.io/secret-chat/) · [Architecture](#architecture) · [Message flow](#message-flow) · [Latency](#message-delivery-time) · [Run locally](#run-locally) · [Socket events](#socket-events) · [Deployment](#deployment)
+[Open Secret Chat](https://thesanjai.github.io/secret-chat/) · [Architecture](#architecture) · [Message flow](#message-flow) · [Latency](#message-delivery-time) · [Run locally](#run-locally) · [Docker](#run-with-docker) · [Socket events](#socket-events) · [Deployment](#deployment)
 
 Secret Chat lets people exchange messages and files in temporary rooms without creating accounts. Create a room, share its six-digit code, and chat with up to 50 participants by default. New arrivals see the current participants and only the messages sent after they join.
 
@@ -170,7 +170,22 @@ npm start
 
 Open [localhost:3100](http://localhost:3100). The build checks the server files and bundles the client into `client/dist`. The production server serves that directory and Socket.IO on the same port. During development, Vite proxies `/socket.io` to Express.
 
-### Configuration
+## Run with Docker
+
+From the repository root, build one image for the React client and Socket.IO server. Docker runs the server tests and builds the frontend during the build. The final image runs as the non-root `node` user.
+
+```sh
+docker build -t secret-chat:local .
+docker run --rm --name secret-chat -p 127.0.0.1:3100:3100 secret-chat:local
+```
+
+Open [localhost:3100](http://localhost:3100) in two tabs. The bundled client connects to the same origin, so you only need one port. If port 3100 is busy, use `-p 127.0.0.1:8080:3100` and open [localhost:8080](http://localhost:8080).
+
+Check [the health endpoint](http://localhost:3100/healthz) or run `docker inspect --format '{{.State.Health.Status}}' secret-chat` in another terminal. Stop the container with `docker stop secret-chat`. Stopping it clears all rooms.
+
+To override defaults, add `--env-file .env` before the image name. The build excludes local environment files. If you change `PORT`, update the container side of the port mapping to match. For a public deployment, use HTTPS and a reverse proxy that supports WebSocket upgrades.
+
+## Configuration
 
 Edit the root `.env` and restart the processes. Shell variables take precedence.
 
