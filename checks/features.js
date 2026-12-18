@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const browser = await chromium.launch()
 try {
@@ -61,9 +62,13 @@ try {
     await button(a, 'Send').click()
     await b.locator('.fileCard').filter({ hasText: name }).click()
     await b.locator(name.endsWith('txt') ? 'dialog pre' : 'dialog canvas:visible').waitFor()
-    assert.equal(await b.locator('dialog a').count(), 0)
+    const received = b.waitForEvent('download')
+    await button(b, 'Download').click()
+    const download = await received
+    assert.equal(download.suggestedFilename(), name)
+    assert.deepEqual(await readFile(await download.path()), buffer)
     await button(b, 'Close preview').click()
-    console.log(name, 'preview passed')
+    console.log(name, 'preview and byte-for-byte download passed')
   }
   for (const page of [a, b]) {
     assert.ok(await page.locator('.list').evaluate((e) => e.scrollWidth <= e.clientWidth))

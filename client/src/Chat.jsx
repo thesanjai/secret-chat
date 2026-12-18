@@ -190,7 +190,7 @@ export default function Chat({ room, identity, messages, error, emit, setError }
       {file && (
         <section className="pending">
           <span>
-            <b>{file.name}</b> · View only in chat. Recipients can still capture or save a copy.
+            <b>{file.name}</b> · Everyone in the room can download this file.
           </span>
           <button aria-label="Remove file" onClick={() => setFile(null)}>
             <X size={18} />

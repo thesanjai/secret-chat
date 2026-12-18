@@ -805,7 +805,22 @@ mark.direct {
   background: #0e1221;
   padding: 16px;
 }
+.viewerHead strong {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.viewerHead .download {
+  flex-shrink: 0;
+  padding: 10px 13px;
+  gap: 7px;
+  font-size: 14px;
+}
 .viewerHead {
+  gap: 8px;
   justify-content: space-between;
   margin-bottom: 12px;
   overflow-wrap: anywhere;

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Download, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 
 export default function Viewer({ file, close }) {
@@ -9,6 +9,16 @@ export default function Viewer({ file, close }) {
   const [page, setPage] = useState(1)
   const [error, setError] = useState('')
   const [ready, setReady] = useState(false)
+  const downloadUrl = useRef(null)
+  function download() {
+    if (!downloadUrl.current) {
+      downloadUrl.current = URL.createObjectURL(new Blob([file.bytes], { type: file.type }))
+    }
+    const link = document.createElement('a')
+    link.href = downloadUrl.current
+    link.download = file.name
+    link.click()
+  }
   const isText = file.type === 'text/plain'
   useEffect(() => {
     const modal = dialog.current
@@ -54,6 +64,10 @@ export default function Viewer({ file, close }) {
     })
     return () => {
       stopped = true
+      if (downloadUrl.current) {
+        URL.revokeObjectURL(downloadUrl.current)
+        downloadUrl.current = null
+      }
       task?.destroy()
       document.removeEventListener('visibilitychange', hide)
       document.removeEventListener('keydown', guard)
@@ -96,6 +110,9 @@ export default function Viewer({ file, close }) {
     >
       <div className="viewerHead">
         <strong>{file.name}</strong>
+        <button type="button" className="primary download" onClick={download}>
+          <Download size={17} /> Download
+        </button>
         <button aria-label="Close preview" onClick={close}>
           <X />
         </button>
@@ -129,7 +146,7 @@ export default function Viewer({ file, close }) {
           </button>
         </div>
       )}
-      <small>View only · Screen capture is still possible.</small>
+      <small>Downloaded files stay on your device after you leave.</small>
     </dialog>
   )
 }

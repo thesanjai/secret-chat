@@ -104,7 +104,7 @@ Enter an optional display name (24 characters maximum) or leave the field blank 
 
 Drag a message sideways or select its reply arrow. Select a quoted message to jump to the original. Use the smile icon to react, select another emoji to change it, or repeat the same emoji to remove it. Type `@` for the participant list. Use `@all` to highlight a message for everyone.
 
-The paperclip accepts JPG, PNG, WebP, PDF, plain text, CSV and Markdown up to 5 MiB per file, with three upload attempts per 30 seconds per socket. Previews open inside the chat. There are no download or forwarding controls. The browser receives the bytes in memory, so recipients can still capture, save or redistribute them. Only send files you trust and are comfortable sharing.
+The paperclip accepts JPG, PNG, WebP, PDF, plain text, CSV and Markdown up to 5 MiB per file, with three upload attempts per 30 seconds per socket. Previews open inside the chat. Choose **Download** in a preview to save the original file. Downloads stay on the recipient’s device after leaving the room. The server keeps no file history. Only send files you trust and are comfortable sharing.
 
 The socket protocol also supports these arguments and events. Send positional arguments in the listed order.
 
